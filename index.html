@@ -341,7 +341,7 @@ window.PROYECTOS = [{"cui":"2001621","proyecto":"ESTUDIOS DE PRE-INVERSION","eje
 
   // ---------- Enlaces al MEF (si el MEF cambia sus direcciones, edita solo estas dos líneas) ----------
   const ENLACES = {
-    formato12b: (cui) => 'https://ofi5.mef.gob.pe/invierte/ejecucion/traeListaEjecucionSimplePublica/' + encodeURIComponent(cui),
+    formato12b: (cui) => 'https://ofi5.mef.gob.pe/invierteWS/Repseguim/ResumF12B?codigo=' + encodeURIComponent(cui),
     ssi: (cui) => 'https://ofi5.mef.gob.pe/ssi/Ssi/Index?codigo=' + encodeURIComponent(cui) + '&tipo=2',
   };
 
