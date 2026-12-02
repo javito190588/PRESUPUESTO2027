@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ley de Presupuesto 2027 — GORE San Martín</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<main class="pp">
+  <header class="pp-head" id="encabezado">
+    <h1>Ley de Presupuesto 2027 — Gobierno Regional de San Martín</h1>
+    <p class="pp-sub">Pliego 459 · Presupuesto de gasto (PIA) en soles · Fuente: archivo LeyPresupuesto2027_Gasto</p>
+    <p class="pp-take" id="resumen">
+      Con los filtros actuales el presupuesto suma <b>S/ <span id="t-total">—</span></b>; el
+      <b><span id="t-pctro">—</span> %</b> proviene de Recursos Ordinarios. La unidad ejecutora con mayor
+      asignación es <b id="t-topue">—</b>, con <b>S/ <span id="t-topmonto">—</span></b>.
+    </p>
+  </header>
+
+  <section class="pp-filters" id="filtros" aria-label="Filtros">
+    <label>Fuente de financiamiento <select id="f-fuente" data-campo="fuente" data-todos="Todas las fuentes"></select></label>
+    <label>Rubro <select id="f-rubro" data-campo="rubro" data-todos="Todos los rubros"></select></label>
+    <label>Unidad ejecutora <select id="f-ejecutora" data-campo="ejecutora" data-todos="Todas las unidades ejecutoras"></select></label>
+    <label>Genérica de gasto <select id="f-generica" data-campo="generica" data-todos="Todas las genéricas"></select></label>
+    <button type="button" class="pp-reset" id="limpiar">Limpiar filtros</button>
+    <p class="pp-active" id="activos">—</p>
+  </section>
+
+  <section class="pp-kpis" id="indicadores">
+    <div class="pp-card">
+      <h3>Presupuesto total (S/)</h3>
+      <div class="pp-big" id="k-total">—</div>
+      <div class="pp-note"><span id="k-ues">—</span> unidades ejecutoras</div>
+    </div>
+    <div class="pp-card">
+      <h3><span class="pp-sw c0"></span>Recursos Ordinarios (S/)</h3>
+      <div class="pp-big" id="k-ro">—</div>
+      <div class="pp-note"><span id="k-pctro">—</span> % del total</div>
+    </div>
+    <div class="pp-card">
+      <h3><span class="pp-sw c2"></span>Recursos Determinados (S/)</h3>
+      <div class="pp-big" id="k-rd">—</div>
+      <div class="pp-note"><span id="k-pctrd">—</span> % del total</div>
+    </div>
+    <div class="pp-card">
+      <h3><span class="pp-sw c1"></span>Recursos Directamente Recaudados (S/)</h3>
+      <div class="pp-big" id="k-rdr">—</div>
+      <div class="pp-note"><span id="k-pctrdr">—</span> % del total</div>
+    </div>
+  </section>
+
+  <section class="pp-sec" id="buscador-proyectos">
+    <h2>Buscador de proyectos de inversión</h2>
+    <p class="pp-hint">Escribe un CUI o parte del nombre del proyecto. La lista también respeta los filtros de arriba.</p>
+    <div class="pp-search">
+      <input type="search" class="pp-q" id="buscar-proyecto" placeholder="Ej.: 2501142 o agua potable"
+             aria-label="Buscar proyecto por CUI o nombre" autocomplete="off">
+      <p class="pp-count"><b id="p-n">—</b> proyectos · S/ <b id="p-total">—</b></p>
+    </div>
+    <div class="pp-tablewrap pp-scroll">
+      <table class="pp-table pp-proy">
+        <thead>
+          <tr><th>CUI</th><th>Nombre del proyecto</th><th>Unidad ejecutora</th><th>Fuente de financiamiento</th><th>Monto 2027 (S/)</th></tr>
+        </thead>
+        <tbody id="p-tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pp-sec" id="por-ejecutora">
+    <h2>Presupuesto por unidad ejecutora y fuente de financiamiento</h2>
+    <p class="pp-hint">Haz clic en una unidad ejecutora para filtrar todo el tablero.</p>
+    <ul class="pp-legend">
+      <li><span class="pp-sw c0"></span>1. Recursos Ordinarios</li>
+      <li><span class="pp-sw c1"></span>2. Recursos Directamente Recaudados</li>
+      <li><span class="pp-sw c2"></span>5. Recursos Determinados</li>
+    </ul>
+    <div class="pp-chart" id="g-ue"></div>
+  </section>
+
+  <div class="pp-grid2">
+    <section class="pp-sec" id="por-rubro">
+      <h2>Por rubro</h2>
+      <div class="pp-chart" id="g-rubro"></div>
+    </section>
+    <section class="pp-sec" id="por-generica">
+      <h2>Por genérica de gasto</h2>
+      <div class="pp-chart" id="g-generica"></div>
+    </section>
+  </div>
+
+  <section class="pp-sec" id="por-funcion">
+    <h2>Por función (10 principales)</h2>
+    <div class="pp-chart" id="g-funcion"></div>
+  </section>
+
+  <section class="pp-sec" id="tabla-ue">
+    <h2>Detalle por unidad ejecutora (S/)</h2>
+    <div class="pp-tablewrap">
+      <table class="pp-table pp-ue">
+        <thead>
+          <tr><th>Unidad ejecutora</th><th>Rec. Ordinarios</th><th>Rec. Dir. Recaudados</th><th>Rec. Determinados</th><th>Total</th><th>% del total</th></tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="pp-foot">Montos de la Ley de Presupuesto 2027 (Presupuesto Institucional de Apertura) del pliego 459, tal como vienen en el archivo Excel. Los porcentajes se calculan sobre el total con los filtros aplicados.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="data/ppto.js"></script>
+<script src="data/proyectos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

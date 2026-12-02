@@ -1,0 +1,6 @@
+# Archivos de origen (se sube solo lo generado en data/)
+*.xlsx
+*.xls
+__pycache__/
+.venv/
+.DS_Store
