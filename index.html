@@ -162,6 +162,17 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sa
 .pp-cadena th, .pp-cadena td { text-align: left; white-space: normal; vertical-align: top; }
 .pp-cadena th:last-child, .pp-cadena td:last-child { text-align: right; white-space: nowrap; }
 
+/* ---------- Enlaces al MEF ---------- */
+.pp-enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px dashed #e0d4d4; }
+.pp-enl-txt { font-size: 13px; font-weight: 700; color: var(--guinda); margin-right: 4px; }
+a.gs-btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.gs-btn-oro { background: linear-gradient(180deg, #f6d35a, var(--dorado) 60%, var(--dorado-osc)); color: var(--guinda); border: 1px solid var(--dorado-osc); }
+.gs-btn-oro:hover { background: var(--dorado-osc); color: #fff; }
+.pp-td-link { text-align: center !important; }
+.pp-link12b { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--guinda); background: #fff3d1; border: 1px solid var(--dorado-osc);
+  border-radius: 6px; padding: 3px 8px; text-decoration: none; white-space: nowrap; }
+.pp-link12b:hover { background: var(--guinda); color: #fff; border-color: var(--guinda); }
+
 /* ---------- Pie ---------- */
 .pp-foot { font-size: 12.5px; color: var(--fg-muted); margin: 0; }
 .gs-foot { background: var(--guinda); color: #fff; text-align: center; font-size: 13px; padding: 16px 20px; border-top: 4px solid var(--dorado-osc); }
@@ -261,6 +272,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sa
         <tbody id="f-cadena"></tbody>
       </table>
     </div>
+    <div class="pp-enlaces" id="f-enlaces">
+      <span class="pp-enl-txt">Seguimiento de la inversión en el MEF:</span>
+      <a class="gs-btn gs-btn-oro" id="f-12b" href="#" target="_blank" rel="noopener noreferrer">Ver Formato N.° 12-B ↗</a>
+      <a class="gs-btn" id="f-ssi" href="#" target="_blank" rel="noopener noreferrer">Ver en el SSI del MEF ↗</a>
+    </div>
   </section>
 
   <section class="gs-panel pp-sec" id="lista">
@@ -322,6 +338,12 @@ window.PROYECTOS = [{"cui":"2001621","proyecto":"ESTUDIOS DE PRE-INVERSION","eje
  * Datos: window.PROYECTOS (data/proyectos.js), generado con scripts/generar_datos.py. */
 (function () {
   'use strict';
+
+  // ---------- Enlaces al MEF (si el MEF cambia sus direcciones, edita solo estas dos líneas) ----------
+  const ENLACES = {
+    formato12b: (cui) => 'https://ofi5.mef.gob.pe/invierte/ejecucion/traeListaEjecucionSimplePublica/' + encodeURIComponent(cui),
+    ssi: (cui) => 'https://ofi5.mef.gob.pe/ssi/Ssi/Index?codigo=' + encodeURIComponent(cui) + '&tipo=2',
+  };
 
   // ---------- Utilidades ----------
   const FUENTES = [
@@ -480,6 +502,8 @@ window.PROYECTOS = [{"cui":"2001621","proyecto":"ESTUDIOS DE PRE-INVERSION","eje
     const pia = d3.sum(filas, (r) => r.pia);
 
     setText('f-cui', 'CUI ' + cui);
+    const a12 = $('f-12b'); if (a12) a12.href = ENLACES.formato12b(cui);
+    const assi = $('f-ssi'); if (assi) assi.href = ENLACES.ssi(cui);
     setText('f-nombre', NOMBRE.get(cui));
 
     const metas = d3.groups(filas, (r) => r.meta).map(([meta, v]) => {
@@ -615,7 +639,7 @@ window.PROYECTOS = [{"cui":"2001621","proyecto":"ESTUDIOS DE PRE-INVERSION","eje
 
   // ---------- Lista de proyectos ----------
   function tablaProyectos(proys) {
-    const cols = ['CUI', 'Nombre del proyecto', 'Unidad ejecutora', 'Fuente de financiamiento', 'Genérica de gasto', 'Provincia', 'PIA 2027 (S/)', ...(HAY_PIM ? ['PIM (S/)'] : [])];
+    const cols = ['CUI', 'Nombre del proyecto', 'Unidad ejecutora', 'Fuente de financiamiento', 'Genérica de gasto', 'Provincia', 'PIA 2027 (S/)', ...(HAY_PIM ? ['PIM (S/)'] : []), 'Formato 12-B'];
     const trh = el('tr');
     cols.forEach((c) => trh.appendChild(el('th', null, c)));
     $('p-head').replaceChildren(trh);
@@ -629,6 +653,12 @@ window.PROYECTOS = [{"cui":"2001621","proyecto":"ESTUDIOS DE PRE-INVERSION","eje
       const tr = el('tr', d.cui === estado.cui ? 'sel' : '');
       [d.cui, d.proyecto, d.ejecutora, d.fuente, d.generica, d.provincia, entero(d.pia), ...(HAY_PIM ? [entero(d.pim)] : [])]
         .forEach((c) => tr.appendChild(el('td', null, c)));
+      const td = el('td', 'pp-td-link');
+      const a = el('a', 'pp-link12b', 'Ver 12-B ↗');
+      a.href = ENLACES.formato12b(d.cui); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.title = 'Abrir el Formato N.° 12-B del CUI ' + d.cui + ' en el MEF';
+      a.addEventListener('click', (ev) => ev.stopPropagation());
+      td.appendChild(a); tr.appendChild(td);
       tr.addEventListener('click', () => (d.cui === estado.cui ? setEstado({ cui: '' }) : seleccionarProyecto(d.cui)));
       tb.appendChild(tr);
     }
